@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Valle San Lorenzo · Confronto Cartine</title>
-<meta name="description" content="Confronta otto borghi liguri su una sola tavola o uno per volta. Scegli tra dieci città e cinque finiture e scarica le cartine alla stessa scala.">
+<meta name="description" content="Confronta otto borghi liguri con dieci città, dodici monumenti e quattordici paesaggi. Scegli la finitura e scarica le tavole per la stampa.">
 <meta name="theme-color" content="#f9f7ef">
 <link rel="icon" href="segno.svg">
-<link rel="stylesheet" href="stile.css?v=2">
-<script defer src="dati.js"></script><script defer src="atlante.js?v=2"></script>
+<link rel="stylesheet" href="stile.css?v=3">
+<script defer src="dati.js"></script><script defer src="soggetti.js"></script><script defer src="atlante.js?v=3"></script>
 </head>
 <body>
 <header><div class="wrap mast">
@@ -18,10 +18,14 @@
 <main>
 <section class="wrap hero" id="atlante" aria-label="Atlante interattivo">
  <div class="intro">
-  <p class="kicker"><i></i> Valle San Lorenzo &nbsp; / &nbsp; Atlante</p>
+  <div class="categories" role="group" aria-label="Tipo di confronto">
+   <button data-category="citta" aria-pressed="true">Città</button>
+   <button data-category="monumenti" aria-pressed="false">Monumenti</button>
+   <button data-category="paesaggi" aria-pressed="false">Paesaggi</button>
+  </div>
   <h1 aria-live="polite"><em id="borgotit">Lingueglietta</em><span id="cittatit">a Genova</span></h1>
   <p class="lead" id="description">Otto borghi liguri in dieci città del mondo. In rosso, le case del borgo alla stessa scala della città che le circonda.</p>
-  <div class="modes" role="group" aria-label="Borghi per tavola">
+  <div class="modes" id="city-modes" role="group" aria-label="Borghi per tavola">
    <button id="single" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7"/></svg>Un borgo</button>
    <button id="together" aria-pressed="false"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="4" cy="8" r="2.7"/><circle cx="11.5" cy="8" r="2.7"/><circle cx="19" cy="8" r="2.7"/><circle cx="26.5" cy="8" r="2.7"/><circle cx="4" cy="16" r="2.7"/><circle cx="11.5" cy="16" r="2.7"/><circle cx="19" cy="16" r="2.7"/><circle cx="26.5" cy="16" r="2.7"/></svg>Tutti gli 8 borghi</button>
   </div>
@@ -37,7 +41,8 @@
  <div class="controls">
   <div class="selects">
    <label id="village-choice">Borgo<select id="borgo"></select></label>
-   <label>Città<select id="citta"></select></label>
+   <label id="city-choice">Città<select id="citta"></select></label>
+   <label id="subject-choice" hidden><span id="subject-label">Soggetto</span><select id="soggetto"></select></label>
    <label id="format-choice" hidden>Formato<select id="formato"><option value="orizzontale">Orizzontale</option><option value="quadrato">Quadrato</option></select></label>
   </div>
   <div class="finlabel">Finitura <span id="finish" aria-live="polite">China</span></div>

@@ -28,6 +28,17 @@ h1 .long{font-size:.77em}
 .lead,.copy,.lab p{line-height:1.63;color:var(--muted);max-width:45ch}
 .lead{font-size:clamp(15px,1.2vw,18px)}
 .controls{align-self:start;margin-top:20px}
+.categories{display:flex;align-items:center;gap:clamp(18px,2vw,30px);border-bottom:1px solid var(--rule)}
+.categories button{font-size:16px;font-weight:550;padding:9px 0 12px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.categories button:hover,.categories [aria-pressed=true]{color:var(--red)}
+.categories [aria-pressed=true]{border-bottom-color:currentColor}
+.modes[hidden]{display:none}
+.hero.subject #cittatit{font-size:.77em;line-height:1.09;margin-top:.09em;text-wrap:balance}
+.hero.subject #cittatit.extended{font-size:.66em}
+.hero.subject #subject-choice{flex:1;min-width:0}
+.hero.subject #format-choice{width:39%}
+.hero.subject .mapcaption{max-width:min(420px,calc(100% - 104px))}
+.hero.subject #scale{white-space:nowrap}
 .modes{display:flex;width:100%;margin-top:22px;border:1px solid #c5c6ba;border-radius:8px;padding:4px;gap:4px}
 .modes button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:5px;font-weight:550;font-size:15px;flex:1}
 .modes button:last-child{flex:1.28}
@@ -140,6 +151,11 @@ input{accent-color:var(--red);margin-right:8px}
 .actions{gap:16px}.solid{padding:13px 15px}
 }
 @media(max-width:800px){
+.hero.subject .mapcaption{max-width:calc(100% - 54px)}
+.hero.subject #cittatit{font-size:.83em}
+.hero.subject #cittatit.extended{font-size:.78em}
+.categories{gap:26px}
+.categories button{padding-top:0;font-size:15px}
 .wrap{width:91%}
 .mast{flex-direction:column;justify-content:center;gap:9px;padding:15px 0 10px}
 .brand{font-size:23px}.brand img{width:29px;height:29px}
@@ -182,6 +198,8 @@ nav{font-size:13px;gap:clamp(8px,4.6vw,22px)}
 .readfoot .round{width:34px;height:34px}
 }
 @media(max-width:365px){
+.hero.subject #subject-choice,.hero.subject #format-choice{width:100%;flex:auto}
+.categories{gap:18px}
 .modes button{font-size:13px;gap:4px}
 .hero.group .selects label{width:100%}
 .actions{gap:10px}.solid{padding:12px 9px;font-size:13px}.under{font-size:12px}
