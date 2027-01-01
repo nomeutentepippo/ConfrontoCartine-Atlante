@@ -27,7 +27,35 @@ h1 em{color:var(--red)}
 h1 .long{font-size:.77em}
 .lead,.copy,.lab p{line-height:1.63;color:var(--muted);max-width:45ch}
 .lead{font-size:clamp(15px,1.2vw,18px)}
-.controls{align-self:start;margin-top:27px}
+.controls{align-self:start;margin-top:20px}
+.modes{display:flex;width:100%;margin-top:22px;border:1px solid #c5c6ba;border-radius:8px;padding:4px;gap:4px}
+.modes button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:5px;font-weight:550;font-size:15px;flex:1}
+.modes button:last-child{flex:1.28}
+.modes svg{height:20px;fill:currentColor}
+.modes [aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.modes [aria-pressed=false]:hover{color:var(--red)}
+.hero.group .north{display:none}
+.hero.group #enlarge{border-radius:1px;aspect-ratio:14/9;box-shadow:0 10px 24px #152e3610,0 0 0 1px #152e3629}
+.hero.group.square #enlarge{aspect-ratio:1}
+.hero.group #map{position:static;width:100%;height:100%;object-fit:contain}
+.hero.group .zoom{right:0;bottom:-60px}
+.hero.group .mapcaption{margin:17px auto 0;max-width:min(350px,calc(100% - 104px))}
+.hero.group .mapcaption>span{line-height:1.35}
+.hero.group .selects label{width:calc(50% - 8.5px)}
+@media(min-width:801px){
+ .hero.group{grid-template-columns:34% 62%;column-gap:4%;padding-block:52px}
+ .hero.group h1{font-size:clamp(47px,4.7vw,68px)}
+ .hero.group:not(.square) .maparea{width:100%}
+ .hero.group .actions{gap:15px}
+ .hero.group .solid{padding-inline:15px}
+}
+@media(min-width:801px) and (max-width:1070px){
+ .hero.group{grid-template-columns:40% 56%}
+ .hero.group .modes button{font-size:13px;gap:4px}
+ .hero.group .solid{font-size:13px;padding:13px 10px}
+ .hero.group .under{font-size:13px}
+ .hero.group #finishes{gap:15px}
+}
 .selects{gap:17px}
 .selects label{width:calc(50% - 8.5px);color:var(--muted);font-size:10px}
 select{display:block;margin-top:6px;border:1px solid #c5c6ba;border-radius:6px;padding:12px 30px 12px 13px;font-size:clamp(14px,1.23vw,17px);width:100%;appearance:none;color:var(--ink);font-weight:500;line-height:1.4;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' fill='none' stroke='%23152e36' stroke-width='1.5'/%3E%3C/svg%3E") right 13px center no-repeat}
@@ -94,6 +122,7 @@ dialog[open]{display:flex;flex-direction:column}
 #scroll{overflow:auto;flex:1;min-height:0;background:#e9e7dd;overscroll-behavior:contain}
 #sheet{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 #scroll.detail #sheet{width:max(170%,1000px);max-width:none;height:auto;cursor:zoom-out;min-height:100%;object-fit:contain}
+#scroll.detail.eight #sheet{width:max(180%,1640px)}
 .studio main{width:min(92%,1050px);margin:26px auto}
 .studio h1{font-size:clamp(36px,5.2vw,66px);margin:25px 0}
 .studio main>a{color:var(--red)}
@@ -107,7 +136,7 @@ input{accent-color:var(--red);margin-right:8px}
 @media(max-width:1050px){
 .hero{grid-template-columns:46% 50%;gap:0 4%}
 .grid{grid-template-columns:1fr 1fr}
-.selects label:first-child{width:55%}.selects label:last-child{width:45%}
+.selects label:first-child{width:55%}.selects label:nth-child(2){width:45%}
 .actions{gap:16px}.solid{padding:13px 15px}
 }
 @media(max-width:800px){
@@ -123,6 +152,13 @@ h1 em,h1 span{display:block}
 h1 .long{font-size:.88em}
 .lead{font-size:14px;max-width:none;line-height:1.5}
 .maparea{margin:24px auto 18px;width:min(92%,430px)}
+.hero.group .maparea{width:100%}
+.modes{margin-top:15px}
+.modes button{font-size:14px;gap:5px}
+.hero.group .zoom{right:0;bottom:-52px}
+.hero.group .mapcaption{max-width:calc(100% - 54px);margin:13px 0 0;min-height:39px}
+.hero.group .mapcaption .sep{margin-inline:4px}
+.hero.group .selects label{width:calc(50% - 4.5px)}
 .mapcaption{margin-top:12px}
 .round{width:39px;height:39px}
 .north{right:1%;font-size:11px}.zoom{right:-2%;bottom:1%}
@@ -146,8 +182,10 @@ nav{font-size:13px;gap:clamp(8px,4.6vw,22px)}
 .readfoot .round{width:34px;height:34px}
 }
 @media(max-width:365px){
+.modes button{font-size:13px;gap:4px}
+.hero.group .selects label{width:100%}
 .actions{gap:10px}.solid{padding:12px 9px;font-size:13px}.under{font-size:12px}
-.selects{flex-direction:column}.selects label:first-child,.selects label:last-child{width:100%}
+.selects{flex-direction:column}.selects label:first-child,.selects label:nth-child(2){width:100%}
 nav{gap:11px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

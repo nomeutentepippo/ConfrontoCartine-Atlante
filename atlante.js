@@ -17,6 +17,7 @@ const groups = {
   anteprime:['Studi e dettagli',dati.anteprime.length,'Panoramiche, prove di centratura e dettagli.',i=>dati.anteprime[i]]
 };
 const files = [
+ ['Otto borghi affiancati · 10 città, 5 finiture, 2 formati',['otto-borghi.zip','10 PDF · ZIP']],
  ['Otto borghi in dieci città',['citta.pdf','PDF · 14 MB'],['citta.zip','10 fascicoli · ZIP'],['centri.csv','Centri e distanze · CSV']],
  ['Central Park e monumenti',['parco.pdf','Orizzontale · PDF'],['quadrato.pdf','Quadrato · PDF'],['giza.pdf','Monumenti · PDF'],['parco.zip','Tutti e tre · ZIP']],
  ['Tra laghi e mare',['italia.pdf','PDF'],['italia.zip','8 JPG · ZIP']],
@@ -26,8 +27,16 @@ const files = [
  ['Otto borghi in otto città · prima edizione',['prima.pdf','PDF · 7,7 MB'],['prima.zip','8 fascicoli · ZIP']],
  ['Prove e panoramiche',['prove.zip','13 PNG · ZIP'],['anteprime.zip','14 immagini · ZIP']]
 ];
-const imagePath = (key,n) => 'tavole/'+key+'/'+String(n+1).padStart(3,'0')+'.webp';
+const sharedPlaces = ['Porto Antico','Central Park','Ansa della Moscova','Lago Kunming','Bois de Boulogne','Kensington Gardens','Villa Doria Pamphilj','Laguna di Venezia','Tiergarten','Tidal Basin'];
+const citySlug = c => dati.citta[c].toLowerCase().replaceAll(' ','-');
+const imagePath = (key,n) => key==='otto'
+ ? 'tavole/otto/'+citySlug(city.selectedIndex)+'-'+(n+1)+'.webp'
+ : 'tavole/'+key+'/'+String(n+1).padStart(3,'0')+'.webp';
 const village = $('borgo'), city = $('citta'), reader = $('reader');
+const format = $('formato'), atlas = $('atlante'), singleDescription=$('description').textContent;
+let together=false;
+const sheetIndex = () => format.selectedIndex*5+finish;
+groups.otto=['Otto borghi affiancati',10,'',n=>dati.citta[city.selectedIndex]+' · '+finishes[n%5]+' · '+format.options[Math.floor(n/5)].text];
 function options(node, names){
  names.forEach((name,n)=>node.add(new Option(name,n)));
 }
@@ -46,22 +55,33 @@ const swatches=finishes.map((title,i)=>{
 });
 function showMap(write=true){
  const i=selected(), c=city.selectedIndex, v=village.selectedIndex;
- const src=imagePath('citta',i);
- const place=dati.luoghi[c*8+v];
- $('borgotit').textContent=dati.borghi[v];
- $('borgotit').classList.toggle('long',v===4);
+ const index=together?sheetIndex():i;
+ const key=together?'otto':'citta';
+ const src=imagePath(key,index);
+ const place=together?sharedPlaces[c]:dati.luoghi[c*8+v];
+ const caption=groups[key][3](index);
+ $('single').setAttribute('aria-pressed',String(!together));
+ $('together').setAttribute('aria-pressed',String(together));
+ $('village-choice').hidden=together;
+ $('format-choice').hidden=!together;
+ atlas.classList.toggle('group',together);
+ atlas.classList.toggle('square',together&&format.selectedIndex===1);
+ $('description').textContent=together?'Lo stesso scorcio di città per tutti e otto i borghi. Ogni ritaglio rosso ha un diametro di 600 metri.':singleDescription;
+ $('borgotit').textContent=together?'Otto borghi':dati.borghi[v];
+ $('borgotit').classList.toggle('long',!together&&v===4);
  $('cittatit').textContent='a '+dati.citta[c];
  $('spot').textContent=place;
  $('finish').textContent=finishes[finish];
  swatches.forEach((btn,f)=>btn.setAttribute('aria-pressed',String(f===finish)));
  $('map').src=src;
- $('map').alt=groups.citta[3](i)+' · '+place;
+ $('map').alt=caption+' · '+place+(together?' · '+dati.borghi.join(', '):'');
  $('save').href=src;
- $('save').download=groups.citta[3](i).replaceAll(' · ','-').replaceAll(' ','-')+'.webp';
- $('pdf').href='stampe/citta.pdf#page='+(i+c+3);
+ $('save').download=(together?'Otto-borghi-':'')+caption.replaceAll(' · ','-').replaceAll(' ','-')+'.webp';
+ $('pdf').href=together?'stampe/otto/'+citySlug(c)+'.pdf#page='+(index+1):'stampe/citta.pdf#page='+(i+c+3);
  if(write){
   const u=new URL(location.href);
-  u.searchParams.set('tavola',i+1);
+  u.searchParams.delete(together?'tavola':'otto');
+  u.searchParams.set(together?'otto':'tavola',together?c*10+index+1:i+1);
   u.hash='atlante';
   history.replaceState(null,'',u);
  }
@@ -72,13 +92,25 @@ function selectIndex(n){
  finish=n%5;
  showMap(false);
 }
-const requested=Number(new URLSearchParams(location.search).get('tavola'));
-selectIndex(Number.isInteger(requested)&&requested>=1&&requested<=400?requested-1:0);
-city.onchange=village.onchange=()=>showMap();
+const params=new URLSearchParams(location.search);
+const requested=Number(params.get('tavola')), eight=Number(params.get('otto'));
+if(Number.isInteger(eight)&&eight>=1&&eight<=100){
+ together=true;
+ format.selectedIndex=Math.floor((eight-1)%10/5);
+ selectIndex(Math.floor((eight-1)/10)*40+(eight-1)%5);
+}else selectIndex(Number.isInteger(requested)&&requested>=1&&requested<=400?requested-1:0);
+$('single').onclick=()=>{together=false;showMap()};
+$('together').onclick=()=>{together=true;showMap()};
+city.onchange=village.onchange=format.onchange=()=>showMap();
 document.querySelectorAll('[data-move]').forEach(btn=>btn.onclick=()=>{
  city.selectedIndex=(city.selectedIndex+Number(btn.dataset.move)+10)%10;
  showMap();
 });
+const eightCard=document.createElement('a');
+eightCard.className='collection';
+eightCard.href='?otto=1#atlante';
+eightCard.innerHTML='<div class="cover"><img loading="lazy" src="copertine/otto.webp" alt=""></div><h3>Otto borghi affiancati<span aria-hidden="true">↗</span></h3><p>100 tavole · Scegli città, finitura e formato.</p>';
+$('shelves').append(eightCard);
 for(const k of ['parco','giza','italia','mondo','profili','quadrato','genova','prima','prove','anteprime','citta']){
  const [title,count,summary]=groups[k];
  const card=document.createElement('button');
@@ -109,7 +141,8 @@ function showPage(){
  $('sheet').alt=name;
  $('sheet').src=imagePath(current,page);
  $('original').href=imagePath(current,page);
- $('original').download=current+'-'+(page+1)+'.webp';
+ $('original').download=current+'-'+(current==='otto'?citySlug(city.selectedIndex)+'-':'')+(page+1)+'.webp';
+ $('scroll').classList.toggle('eight',current==='otto');
  $('number').textContent=(page+1)+' / '+count;
  $('scroll').classList.remove('detail');
  $('magnify').textContent='Ingrandisci';
@@ -126,7 +159,7 @@ function move(delta){
  page=(page+delta+count)%count;
  showPage();
 }
-$('enlarge').onclick=$('open').onclick=()=>openBook('citta',selected());
+$('enlarge').onclick=$('open').onclick=()=>together?openBook('otto',sheetIndex()):openBook('citta',selected());
 $('close').onclick=()=>reader.close();
 $('back').onclick=()=>move(-1);
 $('next').onclick=()=>move(1);
