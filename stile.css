@@ -32,12 +32,15 @@ h1 .long{font-size:.77em}
 .categories button{font-size:16px;font-weight:550;padding:9px 0 12px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
 .categories button:hover,.categories [aria-pressed=true]{color:var(--red)}
 .categories [aria-pressed=true]{border-bottom-color:currentColor}
-.modes[hidden]{display:none}
 .hero.subject #cittatit{font-size:.77em;line-height:1.09;margin-top:.09em;text-wrap:balance}
 .hero.subject #cittatit.extended{font-size:.66em}
 .hero.subject #subject-choice{flex:1;min-width:0}
 .hero.subject #format-choice{width:39%}
-.hero.subject .mapcaption{max-width:min(420px,calc(100% - 104px))}
+.hero.subject .mapcaption{max-width:min(420px,100%)}
+.hero.subject:is(.group,.pair) .mapcaption{max-width:min(420px,calc(100% - 104px))}
+.hero.subject:not(.group) #village-choice{width:calc(50% - 8.5px)}
+.hero.subject:not(.group,.pair) #map{width:120%;height:120%;left:-10%;top:-10%}
+.hero.subject:not(.group,.pair) #enlarge{box-shadow:none}
 .hero.subject #scale{white-space:nowrap}
 .modes{display:flex;width:100%;margin-top:22px;border:1px solid #c5c6ba;border-radius:8px;padding:4px;gap:4px}
 .modes button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:5px;font-weight:550;font-size:15px;flex:1}
@@ -45,13 +48,13 @@ h1 .long{font-size:.77em}
 .modes svg{height:20px;fill:currentColor}
 .modes [aria-pressed=true]{color:var(--paper);background:var(--ink)}
 .modes [aria-pressed=false]:hover{color:var(--red)}
-.hero.group .north{display:none}
-.hero.group #enlarge{border-radius:1px;aspect-ratio:14/9;box-shadow:0 10px 24px #152e3610,0 0 0 1px #152e3629}
-.hero.group.square #enlarge{aspect-ratio:1}
-.hero.group #map{position:static;width:100%;height:100%;object-fit:contain}
-.hero.group .zoom{right:0;bottom:-60px}
-.hero.group .mapcaption{margin:17px auto 0;max-width:min(350px,calc(100% - 104px))}
-.hero.group .mapcaption>span{line-height:1.35}
+.hero:is(.group,.pair) .north{display:none}
+.hero:is(.group,.pair) #enlarge{border-radius:1px;aspect-ratio:14/9;box-shadow:0 10px 24px #152e3610,0 0 0 1px #152e3629}
+.hero.group.square #enlarge,.hero.pair #enlarge{aspect-ratio:1}
+.hero:is(.group,.pair) #map{position:static;width:100%;height:100%;object-fit:contain}
+.hero:is(.group,.pair) .zoom{right:0;bottom:-60px}
+.hero:is(.group,.pair) .mapcaption{margin:17px auto 0;max-width:min(350px,calc(100% - 104px))}
+.hero:is(.group,.pair) .mapcaption>span{line-height:1.35}
 .hero.group .selects label{width:calc(50% - 8.5px)}
 @media(min-width:801px){
  .hero.group{grid-template-columns:34% 62%;column-gap:4%;padding-block:52px}
@@ -151,7 +154,7 @@ input{accent-color:var(--red);margin-right:8px}
 .actions{gap:16px}.solid{padding:13px 15px}
 }
 @media(max-width:800px){
-.hero.subject .mapcaption{max-width:calc(100% - 54px)}
+.hero.subject:is(.group,.pair) .mapcaption{max-width:calc(100% - 54px)}
 .hero.subject #cittatit{font-size:.83em}
 .hero.subject #cittatit.extended{font-size:.78em}
 .categories{gap:26px}
@@ -168,12 +171,12 @@ h1 em,h1 span{display:block}
 h1 .long{font-size:.88em}
 .lead{font-size:14px;max-width:none;line-height:1.5}
 .maparea{margin:24px auto 18px;width:min(92%,430px)}
-.hero.group .maparea{width:100%}
+.hero:is(.group,.pair) .maparea{width:100%}
 .modes{margin-top:15px}
 .modes button{font-size:14px;gap:5px}
-.hero.group .zoom{right:0;bottom:-52px}
-.hero.group .mapcaption{max-width:calc(100% - 54px);margin:13px 0 0;min-height:39px}
-.hero.group .mapcaption .sep{margin-inline:4px}
+.hero:is(.group,.pair) .zoom{right:0;bottom:-52px}
+.hero:is(.group,.pair) .mapcaption{max-width:calc(100% - 54px);margin:13px 0 0;min-height:39px}
+.hero:is(.group,.pair) .mapcaption .sep{margin-inline:4px}
 .hero.group .selects label{width:calc(50% - 4.5px)}
 .mapcaption{margin-top:12px}
 .round{width:39px;height:39px}
@@ -196,6 +199,10 @@ nav{font-size:13px;gap:clamp(8px,4.6vw,22px)}
 #number{min-width:42px;font-size:12px}
 .under{font-size:13px}.solid{font-size:14px;padding:12px 14px}
 .readfoot .round{width:34px;height:34px}
+}
+@media(max-width:425px),(min-width:801px) and (max-width:980px){
+ .hero.subject:not(.group) .selects{flex-direction:column;gap:10px}
+ .hero.subject:not(.group) #village-choice,.hero.subject:not(.group) #subject-choice{width:100%;flex:auto}
 }
 @media(max-width:365px){
 .hero.subject #subject-choice,.hero.subject #format-choice{width:100%;flex:auto}

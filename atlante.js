@@ -17,6 +17,8 @@ const groups = {
   anteprime:['Studi e dettagli',dati.anteprime.length,'Panoramiche, prove di centratura e dettagli.',i=>dati.anteprime[i]]
 };
 const files = [
+ ['Un borgo e dodici monumenti · 480 tavole',['monumenti-singoli.zip','12 PDF · ZIP']],
+ ['Un borgo e quattordici paesaggi · 560 tavole',['paesaggi-singoli.zip','14 PDF · ZIP']],
  ['Otto borghi e dodici monumenti · 120 tavole',['monumenti-otto.zip','12 PDF · ZIP']],
  ['Otto borghi e quattordici paesaggi · 140 tavole',['paesaggi-otto.zip','14 PDF · ZIP']],
  ['Otto borghi affiancati · 10 città, 5 finiture, 2 formati',['otto-borghi.zip','10 PDF · ZIP']],
@@ -33,18 +35,25 @@ const sharedPlaces = ['Porto Antico','Central Park','Ansa della Moscova','Lago K
 const subject=$('soggetto');
 const categories=document.querySelectorAll('[data-category]');
 const lastSubject={monumenti:0,paesaggi:0};
-let category='citta', cityTogether=false;
+let category='citta';
 const activeSubject=()=>soggetti[category]?.[subject.selectedIndex];
 const sheetSlug=()=>activeSubject()?.slug ?? dati.citta[city.selectedIndex].toLowerCase().replaceAll(' ','-');
 const sheetName=()=>activeSubject()?.name ?? dati.citta[city.selectedIndex];
-const imagePath = (key,n) => key==='otto'
- ? 'tavole/otto/'+sheetSlug()+'-'+(n+1)+'.webp'
+const perSubject = key => key==='otto'||key==='singoli';
+const imagePath = (key,n) => perSubject(key)
+ ? 'tavole/'+key+'/'+sheetSlug()+'-'+(n+1)+'.webp'
  : 'tavole/'+key+'/'+String(n+1).padStart(3,'0')+'.webp';
 const village = $('borgo'), city = $('citta'), reader = $('reader');
 const format = $('formato'), atlas = $('atlante'), singleDescription=$('description').textContent;
 let together=false;
-const sheetIndex = () => format.selectedIndex*5+finish;
+const villageSlugs=dati.borghi.map(name=>name.toLowerCase().replaceAll(' ','-'));
+function selection(){
+ if(together)return ['otto',format.selectedIndex*5+finish];
+ const index=village.selectedIndex*5+finish;
+ return category==='citta'?['citta',city.selectedIndex*40+index]:['singoli',index];
+}
 groups.otto=['Otto borghi affiancati',10,'',n=>sheetName()+' · '+finishes[n%5]+' · '+format.options[Math.floor(n/5)].text];
+groups.singoli=['Un borgo alla volta',40,'',n=>dati.borghi[Math.floor(n/5)]+' · '+sheetName()+' · '+finishes[n%5]];
 function options(node, names){
  names.forEach((name,n)=>node.add(new Option(name,n)));
 }
@@ -54,7 +63,6 @@ function setCategory(next){
  if(category!=='citta')lastSubject[category]=subject.selectedIndex;
  category=next;
  const isCity=category==='citta';
- together=!isCity||cityTogether;
  subject.replaceChildren();
  if(!isCity){
   options(subject,soggetti[category].map(item=>item.name));
@@ -62,7 +70,7 @@ function setCategory(next){
  }
  $('subject-label').textContent=category==='monumenti'?'Monumento':'Paesaggio';
  $('subject-choice').hidden=isCity;
- $('city-choice').hidden=$('city-modes').hidden=!isCity;
+ $('city-choice').hidden=!isCity;
  atlas.classList.toggle('subject',!isCity);
  swatches.forEach((button,i)=>{
   const prefix=isCity?'f':category+'-';
@@ -75,7 +83,6 @@ function setCategory(next){
  });
 }
 let finish = 0;
-const selected = () => (city.selectedIndex*8+village.selectedIndex)*5+finish;
 const swatches=finishes.map((title,i)=>{
  const b=document.createElement('button');
  b.title=title;
@@ -86,9 +93,8 @@ const swatches=finishes.map((title,i)=>{
  return b;
 });
 function showMap(write=true){
- const i=selected(), c=city.selectedIndex, v=village.selectedIndex;
- const index=together?sheetIndex():i;
- const key=together?'otto':'citta';
+ const c=city.selectedIndex, v=village.selectedIndex;
+ const [key,index]=selection();
  const src=imagePath(key,index);
  const item=activeSubject();
  const place=item?.place ?? (together?sharedPlaces[c]:dati.luoghi[c*8+v]);
@@ -99,10 +105,14 @@ function showMap(write=true){
  $('format-choice').hidden=!together;
  atlas.classList.toggle('group',together);
  atlas.classList.toggle('square',together&&format.selectedIndex===1);
+ atlas.classList.toggle('pair',!together&&item?.diameter===600);
  let description=together?'Lo stesso scorcio di città per tutti e otto i borghi. Ogni ritaglio rosso ha un diametro di 600 metri.':singleDescription;
- if(item)description=item.diameter===600
+ if(item&&together)description=item.diameter===600
   ?'Al centro la sagoma del monumento, intorno gli otto borghi in rosso. Ogni cerchio misura 600 metri di diametro.'
   :'Otto borghi in rosso sulla stessa inquadratura. Ogni ritaglio del borgo misura 600 metri di diametro.';
+ if(item&&!together)description=item.diameter===600
+  ?'A sinistra il monumento, a destra il borgo in rosso. I due cerchi hanno lo stesso diametro di 600 metri.'
+  :'Il borgo in rosso è al centro, alla stessa scala del paesaggio. Il suo ritaglio misura 600 metri di diametro.';
  $('description').textContent=description;
  $('borgotit').textContent=together?'Otto borghi':dati.borghi[v];
  $('borgotit').classList.toggle('long',!together&&v===4);
@@ -117,15 +127,16 @@ function showMap(write=true){
  $('map').alt=caption+' · '+place+(together?' · '+dati.borghi.join(', '):'');
  $('save').href=src;
  $('save').download=(together?'Otto-borghi-':'')+caption.replaceAll(' · ','-').replaceAll(' ','-')+'.webp';
- $('pdf').href=together?'stampe/otto/'+sheetSlug()+'.pdf#page='+(index+1):'stampe/citta.pdf#page='+(i+c+3);
+ $('pdf').href=perSubject(key)?'stampe/'+key+'/'+sheetSlug()+'.pdf#page='+(index+1):'stampe/citta.pdf#page='+(index+c+3);
  if(write){
   const u=new URL(location.href);
-  for(const param of ['tavola','otto','soggetto','finitura','formato'])u.searchParams.delete(param);
+  for(const param of ['tavola','otto','soggetto','finitura','formato','borgo'])u.searchParams.delete(param);
   if(item){
    u.searchParams.set('soggetto',item.slug);
    u.searchParams.set('finitura',finish+1);
-   u.searchParams.set('formato',format.value);
-  }else u.searchParams.set(together?'otto':'tavola',together?c*10+index+1:i+1);
+   if(together)u.searchParams.set('formato',format.value);
+   else u.searchParams.set('borgo',villageSlugs[v]);
+  }else u.searchParams.set(together?'otto':'tavola',together?c*10+index+1:index+1);
   u.hash='atlante';
   history.replaceState(null,'',u);
  }
@@ -142,18 +153,21 @@ const initialCategory=Object.keys(soggetti).find(k=>soggetti[k].some(item=>item.
 if(initialCategory){
  setCategory(initialCategory);
  subject.selectedIndex=soggetti[category].findIndex(item=>item.slug===params.get('soggetto'));
+ const requestedVillage=villageSlugs.indexOf(params.get('borgo'));
+ together=requestedVillage<0;
+ if(!together)village.selectedIndex=requestedVillage;
  format.selectedIndex=params.get('formato')==='quadrato'?1:0;
  const requestedFinish=Number(params.get('finitura'));
  finish=Number.isInteger(requestedFinish)&&requestedFinish>=1&&requestedFinish<=5?requestedFinish-1:0;
  showMap(false);
 }else if(Number.isInteger(eight)&&eight>=1&&eight<=100){
- cityTogether=together=true;
+ together=true;
  format.selectedIndex=Math.floor((eight-1)%10/5);
  selectIndex(Math.floor((eight-1)/10)*40+(eight-1)%5);
 }else selectIndex(Number.isInteger(requested)&&requested>=1&&requested<=400?requested-1:0);
 categories.forEach(btn=>btn.onclick=()=>{setCategory(btn.dataset.category);showMap()});
-$('single').onclick=()=>{cityTogether=together=false;showMap()};
-$('together').onclick=()=>{cityTogether=together=true;showMap()};
+$('single').onclick=()=>{together=false;showMap()};
+$('together').onclick=()=>{together=true;showMap()};
 subject.onchange=city.onchange=village.onchange=format.onchange=()=>showMap();
 document.querySelectorAll('[data-move]').forEach(btn=>btn.onclick=()=>{
  const selector=category==='citta'?city:subject;
@@ -169,7 +183,7 @@ for(const [id,title,slug] of [['monumenti','Borghi e monumenti','colosseo'],['pa
  const card=document.createElement('a');
  card.className='collection';
  card.href='?soggetto='+slug+'#atlante';
- card.innerHTML='<div class="cover"><img loading="lazy" src="copertine/'+id+'-otto.webp" alt=""></div><h3>'+title+'<span aria-hidden="true">↗</span></h3><p>'+soggetti[id].length*10+' tavole · Otto borghi, cinque finiture e due formati.</p>';
+ card.innerHTML='<div class="cover"><img loading="lazy" src="copertine/'+id+'-otto.webp" alt=""></div><h3>'+title+'<span aria-hidden="true">↗</span></h3><p>'+soggetti[id].length*50+' tavole · Un borgo o tutti e otto, in cinque finiture.</p>';
  $('shelves').append(card);
 }
 for(const k of ['parco','giza','italia','mondo','profili','quadrato','genova','prima','prove','anteprime','citta']){
@@ -202,7 +216,7 @@ function showPage(){
  $('sheet').alt=name;
  $('sheet').src=imagePath(current,page);
  $('original').href=imagePath(current,page);
- $('original').download=current+'-'+(current==='otto'?sheetSlug()+'-':'')+(page+1)+'.webp';
+ $('original').download=current+'-'+(perSubject(current)?sheetSlug()+'-':'')+(page+1)+'.webp';
  $('scroll').classList.toggle('eight',current==='otto');
  $('number').textContent=(page+1)+' / '+count;
  $('scroll').classList.remove('detail');
@@ -220,7 +234,7 @@ function move(delta){
  page=(page+delta+count)%count;
  showPage();
 }
-$('enlarge').onclick=$('open').onclick=()=>together?openBook('otto',sheetIndex()):openBook('citta',selected());
+$('enlarge').onclick=$('open').onclick=()=>openBook(...selection());
 $('close').onclick=()=>reader.close();
 $('back').onclick=()=>move(-1);
 $('next').onclick=()=>move(1);
