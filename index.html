@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valle San Lorenzo · Confronto Cartine</title>
+<meta name="description" content="Otto borghi liguri nelle città del mondo. Sfoglia 400 cartine alla stessa scala, confronta le finiture e scarica le tavole per la stampa.">
+<meta name="theme-color" content="#f9f7ef">
+<link rel="icon" href="segno.svg">
+<link rel="stylesheet" href="stile.css">
+<script defer src="dati.js"></script><script defer src="atlante.js"></script>
+</head>
+<body>
+<header><div class="wrap mast">
+<a class="brand" href="./"><img src="segno.svg" alt="" width="34" height="34">Confronto Cartine</a>
+<nav><a href="#atlante">Atlante</a><a href="#raccolte">Raccolte</a><a href="#laboratorio">Laboratorio</a><a href="#archivio">Download <span aria-hidden="true">↓</span></a></nav>
+</div></header>
+<main>
+<section class="wrap hero" id="atlante" aria-label="Atlante interattivo">
+ <div class="intro">
+  <p class="kicker"><i></i> Valle San Lorenzo &nbsp; / &nbsp; Atlante</p>
+  <h1 aria-live="polite"><em id="borgotit">Lingueglietta</em><span id="cittatit">a Genova</span></h1>
+  <p class="lead">Otto borghi liguri in dieci città del mondo. In rosso, le case del borgo alla stessa scala della città che le circonda.</p>
+ </div>
+ <div class="maparea">
+  <div class="plate">
+   <button id="enlarge" aria-label="Ingrandisci la tavola" title="Ingrandisci"><img id="map" src="tavole/citta/001.webp" width="1350" height="1350" fetchpriority="high" alt="Lingueglietta nel Porto Antico di Genova"></button>
+   <div class="north" aria-hidden="true">N<svg width="16" height="26" viewBox="0 0 16 26"><path d="M8 1 1 23 8 18 15 23Z" stroke="currentColor" fill="none"/><path d="M8 1 1 23 8 18Z" fill="currentColor"/></svg></div>
+   <button class="round zoom" id="open" aria-label="Apri la tavola a schermo intero"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+  </div>
+  <div class="mapcaption"><button class="round" data-move="-1" aria-label="Città precedente">←</button><span><b id="spot">Porto Antico</b> <span class="sep">/</span> <span id="scale">Ø 3 km</span></span><button class="round" data-move="1" aria-label="Città successiva">→</button></div>
+ </div>
+ <div class="controls">
+  <div class="selects">
+   <label>Borgo<select id="borgo"></select></label>
+   <label>Città<select id="citta"></select></label>
+  </div>
+  <div class="finlabel">Finitura <span id="finish" aria-live="polite">China</span></div>
+  <div id="finishes" role="group" aria-label="Finitura grafica"></div>
+  <div class="actions"><a class="solid" download id="save" href="tavole/citta/001.webp"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Scarica tavola</a><a id="pdf" class="under" href="stampe/citta.pdf#page=3" target="_blank" rel="noopener">Apri nel PDF ↗</a></div>
+ </div>
+</section>
+<section class="wrap block" id="raccolte">
+ <p class="kicker"><i></i> Le serie cartografiche</p>
+ <h2>Raccolte</h2>
+ <div class="grid" id="shelves"></div>
+</section>
+<section class="wrap block" id="laboratorio">
+ <p class="kicker"><i></i> Genova e Lingueglietta</p>
+ <h2>Laboratorio</h2>
+ <div class="lab">
+ <a href="composizioni.html"><small>01 &nbsp; / &nbsp; Posizione</small><h3>Quattro composizioni ↗</h3><p>Sposta il borgo tra i moli o confronta due ritagli affiancati di 600 metri.</p></a>
+ <a href="finiture.html"><small>02 &nbsp; / &nbsp; Stampa</small><h3>Cinque finiture ↗</h3><p>Affianca l’originale alle prove in china, incisione, carta nautica, cinque moduli e notturno.</p></a>
+ </div>
+</section>
+<section class="wrap block" id="archivio">
+ <p class="kicker"><i></i> File originali</p>
+ <h2>Download</h2>
+ <p class="copy">Scarica i PDF vettoriali per la stampa. Usa il formato indicato nella tavola e stampa al 100% per mantenere la scala.</p>
+ <div id="downloads"></div>
+ <noscript><a href="stampe/citta.pdf">Apri l’atlante in PDF</a>. Per selezionare le mappe attiva JavaScript.</noscript>
+</section>
+</main>
+<footer><div class="wrap"><p><b>Confronto Cartine</b> &nbsp; · &nbsp; Valle San Lorenzo</p><p>Dati <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> e <a href="https://www.naturalearthdata.com/">Natural Earth</a> &nbsp; · &nbsp; <a href="https://github.com/nomeutentepippo/ConfrontoCartine-Atlante">GitHub ↗</a></p></div></footer>
+<dialog id="reader" aria-label="Sfoglia le tavole">
+ <div class="readhead"><div><span id="series"></span><b id="caption"></b></div><button id="close" class="round" aria-label="Chiudi">×</button></div>
+ <div id="scroll"><img id="sheet" alt=""></div>
+ <div class="readfoot"><button class="round" id="back" aria-label="Tavola precedente">←</button><span id="number" aria-live="polite"></span><button class="round" id="next" aria-label="Tavola successiva">→</button><span class="flex"></span><button id="magnify" class="under">Ingrandisci</button><a id="original" class="under" download>Scarica</a></div>
+</dialog>
+</body></html>
