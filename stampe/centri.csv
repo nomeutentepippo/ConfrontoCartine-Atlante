@@ -1,0 +1,81 @@
+﻿Città;Paese;Luogo;Latitudine del centro;Longitudine del centro;Distanza minima fra edifici (m);Sovrapposizione precedente (% superficie rossa);Sovrapposizione attuale (m²)
+Genova;Lingueglietta;Porto Antico;44,4088081;8,9153512;17,335;0,0;0,0
+Genova;Cipressa;Porto Antico;44,4088081;8,9153512;51,768;0,0;0,0
+Genova;Costarainera;Porto Antico;44,4088081;8,9153512;6,994;0,0;0,0
+Genova;Civezza;Porto Antico;44,4088081;8,9153512;24,857;0,0;0,0
+Genova;San Lorenzo al Mare;Porto Antico;44,4088081;8,9153512;8,574;0,0;0,0
+Genova;Torre Paponi;Porto Antico;44,4088081;8,9153512;38,794;0,0;0,0
+Genova;Pietrabruna;Porto Antico;44,4088081;8,9153512;33,353;0,0;0,0
+Genova;Boscomare;Porto Antico;44,4088081;8,9153512;81,262;0,0;0,0
+New York;Lingueglietta;Central Park;40,7857925;-73,9618817;63,515;0,0;0,0
+New York;Cipressa;Central Park;40,7857925;-73,9618817;54,819;0,0;0,0
+New York;Costarainera;Central Park;40,7857925;-73,9618817;37,915;0,0;0,0
+New York;Civezza;Central Park;40,7857925;-73,9618817;34,725;0,0;0,0
+New York;San Lorenzo al Mare;Central Park;40,7857925;-73,9618817;33,839;0,0;0,0
+New York;Torre Paponi;Central Park;40,7857925;-73,9618817;45,954;0,0;0,0
+New York;Pietrabruna;Central Park;40,7857925;-73,9618817;53,802;0,0;0,0
+New York;Boscomare;Central Park;40,7857925;-73,9618817;62,983;0,0;0,0
+Mosca;Lingueglietta;Ansa della Moscova;55,7129532;37,5432135;35,765;34,393;0,0
+Mosca;Cipressa;Ansa della Moscova;55,7136178;37,5427043;23,095;27,886;0,0
+Mosca;Costarainera;Ansa della Moscova;55,7136358;37,5428952;22,643;21,055;0,0
+Mosca;Civezza;Ansa della Moscova;55,7129532;37,5427998;28,489;30,707;0,0
+Mosca;San Lorenzo al Mare;Ansa della Moscova;55,7131149;37,5430544;12,778;27,129;0,0
+Mosca;Torre Paponi;Ansa della Moscova;55,7129532;37,5429908;50,759;29,89;0,0
+Mosca;Pietrabruna;Ansa della Moscova;55,713043;37,5429271;15,499;23,241;0,0
+Mosca;Boscomare;Ansa della Moscova;55,7131687;37,5423544;39,031;8,824;0,0
+Pechino;Lingueglietta;Tiananmen;39,9060156;116,3919379;6,93;6,417;0,0
+Pechino;Cipressa;Tempio del Cielo;39,8821502;116,4027318;14,911;0,574;0,0
+Pechino;Costarainera;Tempio del Cielo;39,8834471;116,4020536;13,866;3,388;0,0
+Pechino;Civezza;Tiananmen;39,9042503;116,3905346;12,433;1,788;0,0
+Pechino;San Lorenzo al Mare;Tempio del Cielo;39,8812564;116,4041229;3,964;1,656;0,0
+Pechino;Torre Paponi;Tempio del Cielo;39,8785297;116,4028722;25,648;9,215;0,0
+Pechino;Pietrabruna;Tempio del Cielo;39,883357;116,4009781;8,251;0,578;0,0
+Pechino;Boscomare;Tiananmen;39,9052951;116,3914234;24,58;0,0;0,0
+Parigi;Lingueglietta;La Concorde;48,8649469;2,3188926;12,315;0,0;0,0
+Parigi;Cipressa;La Concorde;48,8646771;2,3193833;6,879;1,424;0,0
+Parigi;Costarainera;La Concorde;48,8647063;2,3194072;3,546;0,673;0,0
+Parigi;Civezza;La Concorde;48,8646254;2,3196218;4,797;2,211;0,0
+Parigi;San Lorenzo al Mare;Bois de Boulogne;48,8601095;2,259937;11,781;3,651;0,0
+Parigi;Torre Paponi;La Concorde;48,864749;2,3188109;13,946;0,689;0,0
+Parigi;Pietrabruna;Bois de Boulogne;48,8614763;2,2591192;27,789;0,63;0,0
+Parigi;Boscomare;La Concorde;48,8652166;2,3193288;16,487;0,423;0,0
+Londra;Lingueglietta;Hyde Park;51,5073975;-0,1608877;32,198;21,131;0,0
+Londra;Cipressa;Hyde Park;51,5071278;-0,1599371;37,282;21,419;0,0
+Londra;Costarainera;Hyde Park;51,5073435;-0,1594186;17,978;12,383;0,0
+Londra;Civezza;Hyde Park;51,5071818;-0,1601964;32,585;19,21;0,0
+Londra;San Lorenzo al Mare;Hyde Park;51,504874;-0,1597286;3,624;21,191;0,0
+Londra;Torre Paponi;Hyde Park;51,5077211;-0,1600523;37,888;23,138;0,0
+Londra;Pietrabruna;Hyde Park;51,506319;-0,1617232;30,034;16,01;0,0
+Londra;Boscomare;Hyde Park;51,507056;-0,1605421;23,747;7,701;0,0
+Roma;Lingueglietta;Villa Borghese;41,9102167;12,4842305;25,012;2,162;0,0
+Roma;Cipressa;Villa Borghese;41,9106488;12,4831698;14,113;5,777;0,0
+Roma;Costarainera;Villa Borghese;41,9113151;12,4825189;8,661;2,43;0,0
+Roma;Civezza;Villa Borghese;41,910955;12,4834831;7,519;10,335;0,0
+Roma;San Lorenzo al Mare;Villa Doria Pamphilj;41,8851801;12,4410482;69,723;9,314;0,0
+Roma;Torre Paponi;Villa Borghese;41,9104508;12,4837242;24,462;2,253;0,0
+Roma;Pietrabruna;Villa Borghese;41,9118012;12,483001;7,917;4,208;0,0
+Roma;Boscomare;Villa Borghese;41,9108829;12,483893;38,536;1,504;0,0
+Venezia;Lingueglietta;Bacino di San Marco;45,4308919;12,3423395;20,155;0,616;0,0
+Venezia;Cipressa;Bacino di San Marco;45,430892;12,3464544;7,138;0,284;0,0
+Venezia;Costarainera;Bacino di San Marco;45,430874;12,3443842;7,533;1,246;0,0
+Venezia;Civezza;Laguna di Venezia;45,4285526;12,3499812;71,249;2,491;0,0
+Venezia;San Lorenzo al Mare;Laguna di Venezia;45,4285886;12,3502879;38,895;6,112;0,0
+Venezia;Torre Paponi;Bacino di San Marco;45,430946;12,3462243;31,877;1,391;0,0
+Venezia;Pietrabruna;Laguna di Venezia;45,4286786;12,3499812;60,699;0,262;0,0
+Venezia;Boscomare;Bacino di San Marco;45,4317378;12,3444097;36,184;0,0;0,0
+Berlino;Lingueglietta;Tiergarten;52,5136732;13,3698352;79,329;;0,0
+Berlino;Cipressa;Tiergarten;52,5136732;13,3698352;41,156;;0,0
+Berlino;Costarainera;Tiergarten;52,5136732;13,3698352;30,907;;0,0
+Berlino;Civezza;Tiergarten;52,5136732;13,3698352;39,716;;0,0
+Berlino;San Lorenzo al Mare;Tiergarten;52,5136732;13,3698352;37,492;;0,0
+Berlino;Torre Paponi;Tiergarten;52,5136732;13,3698352;67,995;;0,0
+Berlino;Pietrabruna;Tiergarten;52,5136732;13,3698352;40,052;;0,0
+Berlino;Boscomare;Tiergarten;52,5136732;13,3698352;85,182;;0,0
+Washington;Lingueglietta;Reflecting Pool;38,889264;-77,0449289;38,471;;0,0
+Washington;Cipressa;Reflecting Pool;38,8896423;-77,0434766;13,418;;0,0
+Washington;Costarainera;Reflecting Pool;38,8890658;-77,0444448;13,264;;0,0
+Washington;Civezza;Reflecting Pool;38,8888496;-77,0437532;17,207;;0,0
+Washington;San Lorenzo al Mare;Tidal Basin;38,8853004;-77,039558;25,967;;0,0
+Washington;Torre Paponi;Reflecting Pool;38,8892279;-77,0446753;27,239;;0,0
+Washington;Pietrabruna;Reflecting Pool;38,8889577;-77,0447445;16,729;;0,0
+Washington;Boscomare;Reflecting Pool;38,8897504;-77,0441451;32,539;;0,0
